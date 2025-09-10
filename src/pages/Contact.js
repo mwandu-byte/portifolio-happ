@@ -2,51 +2,51 @@ import { Mail, Phone, MapPin, Users, Send } from "lucide-react";
 import { SiWhatsapp, SiGithub, SiInstagram, SiLinkedin } from "react-icons/si";
 import { motion } from "framer-motion";
 import emailjs from "emailjs-com";
-import { useState } from "react";  
+import { useState } from "react";
 
 
 
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
-    email: "", 
+    email: "",
     subject: "",
     message: "",
-  }); 
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null); // null, "success", "error"
 
 
 
   const handleSubmit = async (e) => {
-        e.preventDefault();
-        setIsSubmitting(true);
+    e.preventDefault();
+    setIsSubmitting(true);
 
-        try {
-            await emailjs.send(
-                "service_vj18noh",     // 👉 weka Service ID yako
-                "template_1zaxet8",    // 👉 weka Template ID yako
-                {
-                    name: formData.name,
-                    email: formData.email,
-                    subject: formData.subject,
-                    message: formData.message,
-                },
-                "tWh_6UyO7208DD6I-"      // 👉 weka Public Key yako
-            );
+    try {
+      await emailjs.send(
+        "service_vj18noh",     // 👉 weka Service ID yako
+        "template_1zaxet8",    // 👉 weka Template ID yako
+        {
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+        },
+        "tWh_6UyO7208DD6I-"      // 👉 weka Public Key yako
+      );
 
-            setSubmitStatus("success");
-            setFormData({ name: "", email: "", subject: "", message: "" });
-        } catch (error) {
-            console.error("Email send failed:", error);
-            setSubmitStatus("error");
-        } finally {
-            setIsSubmitting(false);
+      setSubmitStatus("success");
+      setFormData({ name: "", email: "", subject: "", message: "" });
+    } catch (error) {
+      console.error("Email send failed:", error);
+      setSubmitStatus("error");
+    } finally {
+      setIsSubmitting(false);
 
-            // Reset status after 3 seconds
-            setTimeout(() => setSubmitStatus(null), 3000);
-        }
-    };
+      // Reset status after 3 seconds
+      setTimeout(() => setSubmitStatus(null), 3000);
+    }
+  };
   return (
     <section className="min-h-[calc(100vh-64px)] px-6 md:px-16 py-16 space-y-12">
       {/* Page Header */}
@@ -56,9 +56,11 @@ export default function Contact() {
         transition={{ duration: 0.8 }}
         className="text-center md:text-left"
       >
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2">
+        <h1 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-500 mb-2 text-left">
           Contact Me
         </h1>
+        <div className="h-1 w-24 bg-gradient-to-r from-purple-600 to-pink-500 mb-6 rounded-full"></div>
+
         <p className="text-gray-700 dark:text-gray-300">
           Feel free to reach out for projects, collaborations, or just to say hi!
         </p>
@@ -237,6 +239,8 @@ export default function Contact() {
           allowFullScreen=""
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
+          title="map"
+
         ></iframe>
       </motion.div>
     </section>

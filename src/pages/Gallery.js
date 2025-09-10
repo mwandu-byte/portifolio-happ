@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 // ✅ Static images
@@ -28,22 +28,26 @@ const images = [
 
 const categories = ["all", "workshop", "learning", "celebration"];
 
+// Motion variants
 const containerVariants = {
+  hidden: {},
   visible: { transition: { staggerChildren: 0.15 } },
 };
 
 const cardVariants = {
   hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+  exit: { opacity: 0, y: -20, transition: { duration: 0.3, ease: "easeIn" } },
 };
 
 // Category Button Component
 const CategoryButton = ({ category, active, onClick }) => (
   <motion.button
-    className={`px-4 sm:px-5 py-2 sm:py-3 rounded-xl font-medium capitalize transition-all duration-300 text-sm sm:text-base ${active
+    className={`px-4 sm:px-5 py-2 sm:py-3 rounded-xl font-medium capitalize transition-all duration-300 text-sm sm:text-base ${
+      active
         ? "bg-gradient-to-r from-purple-600 to-pink-500 text-white shadow-lg"
         : "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 shadow-md"
-      }`}
+    }`}
     onClick={onClick}
     whileHover={{ scale: 1.05 }}
     whileTap={{ scale: 0.95 }}
@@ -57,6 +61,10 @@ const GalleryCard = ({ image, onClick }) => (
   <motion.div
     className="relative cursor-pointer overflow-hidden rounded-xl shadow-lg group"
     variants={cardVariants}
+    initial="hidden"
+    animate="visible"
+    exit="exit"
+    layout
     whileHover={{ scale: 1.05 }}
     onClick={() => onClick(image)}
   >
@@ -100,13 +108,6 @@ export default function Gallery() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentImage, setCurrentImage] = useState(null);
   const [activeCategory, setActiveCategory] = useState("all");
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const openLightbox = (image) => {
     setCurrentImage(image);
@@ -122,45 +123,36 @@ export default function Gallery() {
 
   const navigate = (dir) => {
     const currentIndex = images.findIndex((img) => img.src === currentImage.src);
-    const newIndex = (currentIndex + (dir === "next" ? 1 : -1) + images.length) % images.length;
-    setCurrentImage(images[newIndex]);
+    const filtered = activeCategory === "all" ? images : images.filter((img) => img.category === activeCategory);
+    const newIndex = (currentIndex + (dir === "next" ? 1 : -1) + filtered.length) % filtered.length;
+    setCurrentImage(filtered[newIndex]);
   };
 
-  const filteredImages =
-    activeCategory === "all" ? images : images.filter((img) => img.category === activeCategory);
+  const filteredImages = activeCategory === "all" ? images : images.filter((img) => img.category === activeCategory);
 
   return (
     <section className="px-4 sm:px-6 md:px-16 py-16 max-w-6xl mx-auto space-y-12">
       {/* Header */}
       <motion.div
-        className={`sticky top-0 z-30 py-4 mb-8 backdrop-blur-md bg-white/80 dark:bg-gray-900/80 rounded-b-xl shadow-md transition-all ${isScrolled ? "pt-2 pb-3" : "pt-4 pb-4"
-          }`}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
+        className="text-center sm:text-left mb-8"
+        initial={{ opacity: 0, y: -20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
       >
-        {/* Title */}
-        <div className="text-center sm:text-left mb-4 px-2 sm:px-0">
-          <motion.h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-500 mb-2">
-            Gallery
-          </motion.h2>
-          <motion.div className="w-16 sm:w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto sm:mx-0 rounded-full" />
-        </div>
-
-        {/* Description */}
-        <motion.p className="text-gray-700 dark:text-gray-300 text-center sm:text-left px-2 sm:px-0 leading-relaxed text-sm sm:text-base max-w-full">
+        <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-500 mb-2">
+          Gallery
+        </h2>
+        <div className="w-16 sm:w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto sm:mx-0 rounded-full mb-4" />
+        <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-sm sm:text-base max-w-full">
           Welcome to the Gallery! Explore memorable moments from tech experiences, collaborative projects, and learning journeys. Each snapshot captures creativity, teamwork, and the energy of problem-solving in action. <span className="font-semibold">(#African Child Academy)</span>
-        </motion.p>
+        </p>
       </motion.div>
 
       {/* Categories */}
-      <motion.div className="flex flex-wrap text-left gap-3 sm:gap-4 mb-8">
+      <motion.div className="flex flex-wrap gap-3 sm:gap-4 mb-8">
         {categories.map((cat) => (
-          <CategoryButton
-            key={cat}
-            category={cat}
-            active={activeCategory === cat}
-            onClick={() => setActiveCategory(cat)}
-          />
+          <CategoryButton key={cat} category={cat} active={activeCategory === cat} onClick={() => setActiveCategory(cat)} />
         ))}
       </motion.div>
 
@@ -170,11 +162,11 @@ export default function Gallery() {
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        key={activeCategory}
+        layout
       >
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="popLayout">
           {filteredImages.map((img, i) => (
-            <GalleryCard key={i} image={img} onClick={openLightbox} />
+            <GalleryCard key={img.src} image={img} onClick={openLightbox} />
           ))}
         </AnimatePresence>
       </motion.div>
@@ -212,6 +204,10 @@ export default function Gallery() {
                 src={currentImage.src}
                 alt={currentImage.caption}
                 className="w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
+                initial={{ scale: 0.95, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.95, opacity: 0 }}
+                transition={{ duration: 0.4 }}
               />
 
               <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-6 text-white rounded-b-lg">
@@ -225,8 +221,7 @@ export default function Gallery() {
               {images.map((img, i) => (
                 <button
                   key={i}
-                  className={`w-3 h-3 rounded-full ${currentImage.src === img.src ? "bg-white" : "bg-gray-500"
-                    }`}
+                  className={`w-3 h-3 rounded-full ${currentImage.src === img.src ? "bg-white" : "bg-gray-500"}`}
                   onClick={() => setCurrentImage(img)}
                 />
               ))}
