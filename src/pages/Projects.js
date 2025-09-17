@@ -7,6 +7,7 @@ import poster2 from "../assets/poster2.jpg";
 import poster3 from "../assets/poster3.jpg";
 import poster4 from "../assets/poster4.jpg";
 import karatu from "../assets/karatu.jpeg";
+import weather from "../assets/Weather.jpg";
 import portfolio from "../assets/portfolio.png";
 
 
@@ -34,8 +35,22 @@ export default function Projects() {
       category: "frontend",
       date: "2025",
     },
-    {
+
+
+{
       id: 3,
+      title: "Weather",
+      description: "A simple and reliable weather app that helps you check real-time weather conditions for any region worldwide..",
+      imageUrl: weather,
+      github: "https://github.com/happier33/portfolio",
+      liveDemo: "https://weather-happie.netlify.app/",
+      tech: ["React", "CSS", "API"],
+      category: "frontend",
+      date: "2025",
+    },
+
+    {
+      id: 4,
       title: "Saincraft Technologies Posters",
       description: "A collection of posters designed for Saincraft events and promotions.",
       imageUrl: [poster1, poster2, poster3, poster4], // array of images
@@ -163,7 +178,7 @@ export default function Projects() {
                       className="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded-full text-sm"
                     >
                       {tech}
-                    </span>
+                     </span>
                   ))}
                 </div>
                 <div className="flex space-x-4">
