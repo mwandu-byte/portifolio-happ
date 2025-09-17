@@ -44,7 +44,7 @@ export default function Projects() {
       imageUrl: weather,
       github: "https://github.com/happier33/portfolio",
       liveDemo: "https://weather-happie.netlify.app/",
-      tech: ["React", "CSS", "API"],
+      tech: ["React", "Tailwind CSS", "Weather API"],
       category: "frontend",
       date: "2025",
     },
