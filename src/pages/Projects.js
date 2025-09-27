@@ -51,8 +51,8 @@ export default function Projects() {
 
 {
   id: 4,
-      title: "Campany profile for saincraft technologies",
-      description: "Designed a company profile for saincraft technologies.",
+      title: "Company Profile - Saincraft Technologies",
+      description: "A detailed company profile designed for Saincraft Technologies, highlighting services, vision, and brand identity in a clean professional format.",
       imageUrl: "public/companyProfile.pdf",
       github: "https://github.com/happier33/portfolio",
       liveDemo: "https://weather-happie.netlify.app/",
