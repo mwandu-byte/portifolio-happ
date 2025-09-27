@@ -49,8 +49,21 @@ export default function Projects() {
       date: "2025",
     },
 
+{
+  id: 4,
+      title: "Campany profile for saincraft technologies",
+      description: "Designed a company profile for saincraft technologies.",
+      imageUrl: "public/companyProfile.pdf",
+      github: "https://github.com/happier33/portfolio",
+      liveDemo: "https://weather-happie.netlify.app/",
+      tech: ["Canva Pro"],
+      category: "design",
+      date: "2025",
+    },
+
+
     {
-      id: 4,
+      id: 5,
       title: "Saincraft Technologies Posters",
       description: "A collection of posters designed for Saincraft events and promotions.",
       imageUrl: [poster1, poster2, poster3, poster4], // array of images
@@ -61,6 +74,10 @@ export default function Projects() {
       date: "2025",
     },
   ];
+
+
+
+  
 
   const categories = ["all", "frontend", "design"];
   const [activeCategory, setActiveCategory] = useState("all");
