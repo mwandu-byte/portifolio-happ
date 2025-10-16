@@ -9,6 +9,7 @@ import poster4 from "../assets/poster4.jpg";
 import karatu from "../assets/karatu.jpeg";
 import weather from "../assets/Weather.jpg";
 import portfolio from "../assets/portfolio.png";
+import saincraft from "../assets/saincraftt.jpg";
 
 
 export default function Projects() {
@@ -66,7 +67,7 @@ export default function Projects() {
       id: 5,
       title: "Saincraft Technologies Posters",
       description: "A collection of posters designed for Saincraft events and promotions.",
-      imageUrl: [poster1, poster2, poster3, poster4], // array of images
+      imageUrl: [poster1, poster2, poster3, poster4,saincraft], // array of images
       github: "#",
       liveDemo: "https://www.instagram.com/mwandu_dev507",
       tech: ["Adobe Photoshop"],
