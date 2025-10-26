@@ -18,7 +18,7 @@ export default function Projects() {
       id: 1,
       title: "Portfolio Website",
       description: "A personal portfolio website to showcase my projects and skills.",
-      imageUrl:portfolio,
+      imageUrl: portfolio,
       github: "https://github.com/happier33/portfolio",
       liveDemo: "https://happier33.github.io/portfolio/",
       tech: ["React", "Tailwind CSS", "Framer Motion"],
@@ -38,7 +38,7 @@ export default function Projects() {
     },
 
 
-{
+    {
       id: 3,
       title: "Weather",
       description: "A simple and reliable weather app that helps you check real-time weather conditions for any region worldwide..",
@@ -50,8 +50,8 @@ export default function Projects() {
       date: "2025",
     },
 
-{
-  id: 4,
+    {
+      id: 4,
       title: "Company Profile - Saincraft Technologies",
       description: "A detailed company profile designed for Saincraft Technologies, highlighting services, vision, and brand identity in a clean professional format.",
       imageUrl: "public/companyProfile.pdf",
@@ -67,7 +67,7 @@ export default function Projects() {
       id: 5,
       title: "Saincraft Technologies Posters",
       description: "A collection of posters designed for Saincraft events and promotions.",
-      imageUrl: [poster1, poster2, poster3, poster4,saincraft], // array of images
+      imageUrl: [poster1, poster2, poster3, poster4, saincraft], // array of images
       github: "#",
       liveDemo: "https://www.instagram.com/mwandu_dev507",
       tech: ["Adobe Photoshop"],
@@ -78,7 +78,7 @@ export default function Projects() {
 
 
 
-  
+
 
   const categories = ["all", "frontend", "design"];
   const [activeCategory, setActiveCategory] = useState("all");
@@ -102,11 +102,10 @@ export default function Projects() {
 
   const CategoryButton = ({ category, active, onClick }) => (
     <motion.button
-      className={`px-4 sm:px-5 py-2 sm:py-3 rounded-xl font-medium capitalize transition-all duration-300 text-sm sm:text-base ${
-        active
+      className={`px-4 sm:px-5 py-2 sm:py-3 rounded-xl font-medium capitalize transition-all duration-300 text-sm sm:text-base ${active
           ? "bg-gradient-to-r from-purple-600 to-pink-500 text-white shadow-lg"
           : "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 shadow-md"
-      }`}
+        }`}
       onClick={onClick}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
@@ -151,9 +150,9 @@ export default function Projects() {
         className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8"
         variants={containerVariants}
         initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
+        animate="visible"
       >
+
         <AnimatePresence>
           {filteredProjects.map((project) => (
             <motion.div
@@ -196,7 +195,7 @@ export default function Projects() {
                       className="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded-full text-sm"
                     >
                       {tech}
-                     </span>
+                    </span>
                   ))}
                 </div>
                 <div className="flex space-x-4">
