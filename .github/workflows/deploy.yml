@@ -1,35 +1,60 @@
-name: Netlify Auto Deploy
+name: Portfolio CI/CD
 
 on:
   push:
     branches:
-      - main # badilisha kama unatumia branch tofauti
+      - main  # badilisha kama branch yako ni tofauti (mfano 'dev' au 'production')
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repo
+      # 1. Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Setup Node
+      # 2. Setup Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: 18
+          node-version: 20
 
+      # 3. Install dependencies
       - name: Install dependencies
         run: npm install
 
+      # 4. Build static files (React/Vite)
       - name: Build project
-        run: CI='' npm run build
+        run: npm run build
 
-
-      - name: Deploy to Netlify
-        uses: nwtgck/actions-netlify@v2.0.0
+      # 5. Deploy build files to VPS
+      - name: Deploy to VPS
+        uses: appleboy/scp-action@v0.1.4
         with:
-          publish-dir: ./build  # Badilisha kuwa ./dist kama unatumia Vite
-          production-deploy: true
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_PRIVATE_KEY }}
+          port: ${{ secrets.VPS_PORT }}
+          source: "build/*"              # au 'dist/*' kama unatumia Vite
+          target: "/var/www/Projects/portifolio-happ"
+          overwrite: true
+          exclude: |
+            node_modules
+            .git
+            .github
+            README.md
+            package-lock.json
+
+      # 6. Change permissions on VPS
+      - name: Set permissions on VPS
+        uses: appleboy/ssh-action@v0.1.8
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_PRIVATE_KEY }}
+          port: ${{ secrets.VPS_PORT }}
+          script: |
+            sudo chown -R deploy:www-data /var/www/Projects/portifolio-happ
+            sudo chmod -R 755 /var/www/Projects/portifolio-happ
+            echo "✅ Permissions updated successfully"
